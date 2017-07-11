@@ -87,11 +87,30 @@ This section will describe how to configure the script so that it takes into acc
     <th>Option</th><th>Meaning</th>
   </tr>
   <tr>
-    <td>/var/manageAcpi.sh</td><td>Path to the script</td>
+    <td>`/var/manageAcpi.sh`</td><td>Path to the script</td>
+  </tr>
+  <tr>
+    <td>`-p X`</td><td>Time in seconds between two checks, even if the network devices are online</td>
+  </tr>
+  <tr>
+    <td>`-w X`</td><td>Time in seconds after waking up, that the NAS does not in standby mode</td>
+  </tr>
+  <tr>
+    <td>`-a 11:50,12:10`</td><td>Interval (11:50 to 12:10) where the NAS *does not go into standby mode* (eg because expire during that period some automated audits should)</td>
+  </tr>
+  <tr>
+    <td>`-c 23:00,7:00,5`</td><td>Interval  (from 23:00 to 7:00) where the NAS *always changes to the standby mode*, which means 5 at the end that will be changed in the S5 mode, one registered 3 turns the system in the S3 mode, which requires more energy but quickly woke up, I would recommend, however, the S5 mode!</td>
+  </tr>
+  <tr>
+    <td>`-n 7:00,23:00,5,10,192.168.0.102+192.168.0.106`</td><td>Interval (from 7:00 to 23:00), where the NAS will be in *standby* (the `5`) except if
+ - one of the IP is listed on the network. _Here, so you need to enter the IP addresses of the computers on the network that are to access the NAS, so must also be a DHCP reservation in the router so that the IP addresses of the PCs do not change the time._
+ -  `10` seconds after the last device has left the network to the NAS enters the S5 mode.</td>
+  </tr>
+  <tr>
+    <td>`&`</td><td>Execute the script in background</td>
   </tr>
 </table>
-
-First, the path is called to the script, then with the px-time is defined in x seconds between two checks, even if the network devices are online. with wx-time is specified in seconds, that the NAS does not go after waking up in the standby mode. With-a 11:50,12:10 a time (11:50 to 12:10) is set in the NAS does not go into standby mode, eg because expire during that period some automated audits should. With-c 23:00,7:00,5 one time interval is defined in which the NAS always changes to the standby mode, which means 5 at the end that will be changed in the S5 mode, one registered 3 turns the system in the S3 mode, which requires more energy but quickly woke up, I would recommend, however, the S5 mode! The final part of n & 7:00,23:00,5,10,192.168.0.102 +192.168.0.106 describes a time interval, it is checked in which, if one of the devices whose IP addresses behind currently listed on the network is If not then the server goes into standby Mouds. Here, so you need to enter the IP addresses of the computers on the network that are to access the NAS, so must also be a DHCP reservation in the router so that the IP addresses of the PCs do not change the time. Again, the 5 stands again for the S5 state, the 10 means that 10 seconds after the last device has left the network to the NAS enters the S5 mode. Now the settings are applied and the server must be rebooted for this is via System -> Restart possible.
+ The final part of n & 7:00,23:00,5,10,192.168.0.102 +192.168.0.106 describes a  Now the settings are applied and the server must be rebooted for this is via System -> Restart possible.
 
 <table>
   <tr>
